@@ -17,7 +17,7 @@ const USAGES: Record<string, [string, string]> = {
 const CompositionPage: React.FC = () => {
   const { slug } = useParams();
   const catalogue = useCatalogue();
-  const entree = catalogue.valeur?.find((e) => e.slug === slug);
+  const entree = catalogue.valeur?.compositions.find((e) => e.slug === slug);
   const { valeur: ouverte, erreur } = useGmusic(entree);
   const album = entree && enAlbums([entree])[0];
   const mp3 = ouverte?.pieces.find((p) => p.role === 'mp3');

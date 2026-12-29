@@ -46,7 +46,7 @@ h1 { font: 700 clamp(2.4rem, 9vw, 4.6rem)/1 var(--titre); letter-spacing: -.02em
 
 .pieces { list-style: none; margin: 1.6rem 0 0; padding: 0; }
 .pieces li { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--portee); }
-.pieces h2, .emporter h2 { font: 700 1.7rem/1.1 var(--titre); margin: 0; }
+.pieces h2, .emporter h2, .documents h2 { font: 700 1.7rem/1.1 var(--titre); margin: 0; }
 .pieces p { margin: .4rem 0 0; max-width: 36em; }
 .incipit { max-width: 34rem; margin-top: .5rem; min-height: 4rem; }
 .duree { white-space: nowrap; color: var(--encre-douce); }
@@ -68,6 +68,9 @@ h1 { font: 700 clamp(2.4rem, 9vw, 4.6rem)/1 var(--titre); letter-spacing: -.02em
 .emporter ul { list-style: none; margin: .8rem 0 0; padding: 0; }
 .emporter li { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; border-top: 1px solid var(--portee); }
 .emporter a { font: 700 1.15rem/1 var(--titre); padding: 1rem 0 .85rem; }
+
+.documents { margin-top: clamp(2.2rem, 6vw, 3.4rem); }
+.documents ul { margin: .6rem 0 0; padding-left: 1.1rem; }
 
 .pied { margin-top: 4rem; padding-bottom: 2.5rem; }
 .pied p { margin: 0; padding-top: 1rem; border-top: 6px double var(--portee); font-size: 1rem; color: var(--encre-douce); }

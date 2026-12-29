@@ -16,6 +16,8 @@ export interface Fiche {
 }
 export interface Entree extends Fiche { file: string; bytes: number; sha256: string }
 export interface Piece { filename: string; role: string; type: string; bytes: number; sha256: string }
+export interface Document { title: string; description: string; url: string }
+export interface Catalogue { compositions: Entree[]; documents: Document[] }
 export interface Album { slug: string; title: string; pieces: Entree[] }
 export interface Ouverte { fiche: Fiche; abc: string; pieces: (Piece & { url: string })[] }
 
@@ -23,12 +25,12 @@ const HORS_ALBUM = 'Hors album';
 const sansAccents = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const enSlug = (t: string) => sansAccents(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const lireCatalogue = async (): Promise<Entree[]> => {
+const lireCatalogue = async (): Promise<Catalogue> => {
   const r = await fetch(`${import.meta.env.BASE_URL}catalogue.json`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`Le catalogue ne répond pas (${r.status}).`);
   const c = await r.json();
   if (c.format !== 'gmusic-catalogue/1') throw new Error('Cette page ne connaît pas ce format de catalogue.');
-  return c.compositions;
+  return { compositions: c.compositions, documents: c.documents ?? [] };
 };
 
 /** Les albums dans l'ordre de leur pièce la plus récente ; les pièces sans album viennent à la fin. */
@@ -45,8 +47,8 @@ export const enAlbums = (entrees: Entree[]): Album[] => {
 
 type Etat<T> = { valeur?: T; erreur?: string };
 
-export const useCatalogue = (): Etat<Entree[]> => {
-  const [etat, setEtat] = useState<Etat<Entree[]>>({});
+export const useCatalogue = (): Etat<Catalogue> => {
+  const [etat, setEtat] = useState<Etat<Catalogue>>({});
   useEffect(() => {
     let vivant = true;
     lireCatalogue().then(

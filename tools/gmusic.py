@@ -4,11 +4,13 @@
   gmusic.py fabriquer <dossier> <sortie.gmusic>          le dossier de composition devient un .gmusic
   gmusic.py verifier  <fichier.gmusic>...                chaque pièce est comparée au manifeste
   gmusic.py ouvrir    <fichier.gmusic> <dossier vide>    le .gmusic redevient un dossier
-  gmusic.py catalogue <dossier de .gmusic> <catalogue.json>
+  gmusic.py catalogue <dossier de .gmusic> <catalogue.json> [documents.json]
 
 Le dossier contient composition.json (slug, title, created, credits, key, meter, bpm, duration en secondes, description, incipit,
 et album ou null) et une pièce de chaque sorte : .musicxml, .abc, .mid, .mp3, .pdf. L'image .png est facultative.
 `incipit` est un court ABC : les premières mesures de la mélodie, que l'étagère montre à côté du titre.
+
+documents.json est la liste des PDF que l'étagère montre à côté des pièces : [{title, description, url}, …].
 
 Un .gmusic est un zip rangé comme un .mxl (MusicXML 4.0, W3C) : `mimetype` en premier, META-INF/container.xml avec la
 partition MusicXML en tête, composition.json, puis les pièces. Renommé en .mxl, il s'ouvre dans MuseScore. Les dates
@@ -164,7 +166,7 @@ def ouvrir(fichier, dossier):
     print(f"{dossier}  {len(m['pieces'])} pièces et {MANIFESTE}")
 
 
-def catalogue(dossier, sortie):
+def catalogue(dossier, sortie, documents=None):
     compositions = []
     for f in sorted(Path(dossier).glob("*.gmusic")):
         m = lire(f)
@@ -172,12 +174,16 @@ def catalogue(dossier, sortie):
             raise Refus(f"{f.name} devrait s'appeler {m['slug']}.gmusic")
         compositions.append({**{c: m[c] for c in CHAMPS}, "file": f"capsules/{f.name}", "bytes": f.stat().st_size, "sha256": sha(f.read_bytes())})
     compositions.sort(key=lambda c: (c["created"], c["slug"]), reverse=True)
-    Path(sortie).write_text(json.dumps({"format": "gmusic-catalogue/1", "compositions": compositions}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{sortie}  {len(compositions)} compositions")
+    liste = json.loads(Path(documents).read_text(encoding="utf-8")) if documents else []
+    if any(set(d) != {"title", "description", "url"} or not re.match(r"/(?!/)|https://", d["url"]) for d in liste):
+        raise Refus(f"{documents} : chaque document demande title, description et une url du site ou https")
+    controler_texte(str(documents), json.dumps(liste, ensure_ascii=False).encode())
+    Path(sortie).write_text(json.dumps({"format": "gmusic-catalogue/1", "compositions": compositions, "documents": liste}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{sortie}  {len(compositions)} compositions, {len(liste)} documents")
 
 
 if __name__ == "__main__":
-    commandes = {"fabriquer": (fabriquer, 2, 2), "verifier": (verifier, 1, 999), "ouvrir": (ouvrir, 2, 2), "catalogue": (catalogue, 2, 2)}
+    commandes = {"fabriquer": (fabriquer, 2, 2), "verifier": (verifier, 1, 999), "ouvrir": (ouvrir, 2, 2), "catalogue": (catalogue, 2, 3)}
     nom, args = (sys.argv[1] if len(sys.argv) > 1 else ""), sys.argv[2:]
     if nom not in commandes or not commandes[nom][1] <= len(args) <= commandes[nom][2]:
         sys.exit(__doc__)

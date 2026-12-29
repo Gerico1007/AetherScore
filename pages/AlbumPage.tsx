@@ -7,7 +7,7 @@ import { enAlbums, enTemps, useCatalogue } from '../utils/gmusic';
 const AlbumPage: React.FC = () => {
   const { album: slug } = useParams();
   const { valeur, erreur } = useCatalogue();
-  const album = valeur && enAlbums(valeur).find((a) => a.slug === slug);
+  const album = valeur && enAlbums(valeur.compositions).find((a) => a.slug === slug);
   return (
     <Cadre titre={album?.title ?? 'Album'}>
       <nav className="retour"><Link to="/">Toutes les partitions</Link></nav>

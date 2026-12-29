@@ -19,7 +19,7 @@ The app is now a read-only shelf of scores. It lists the albums in `catalogue.js
 ```bash
 python3 tools/gmusic.py fabriquer <composition folder> <slug>.gmusic
 python3 tools/gmusic.py verifier <slug>.gmusic
-python3 tools/gmusic.py catalogue <folder of .gmusic> catalogue.json
+python3 tools/gmusic.py catalogue <folder of .gmusic> catalogue.json [documents.json]
 python3 tools/test_gmusic.py
 npm run build
 ```

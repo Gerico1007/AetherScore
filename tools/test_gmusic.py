@@ -56,6 +56,10 @@ class Gmusic(unittest.TestCase):
         c = json.loads((self.t / "catalogue.json").read_text(encoding="utf-8"))["compositions"]
         self.assertEqual([x["file"] for x in c], ["capsules/essai.gmusic"])
 
+    def test_catalogue_refuse_un_document_mal_adresse(self):
+        self.faire(); (self.t / "d.json").write_text(json.dumps([{"title": "x", "description": "x", "url": "javascript:x"}]))
+        with self.assertRaisesRegex(g.Refus, "url"): g.catalogue(self.t, self.t / "c.json", self.t / "d.json")
+
 
 if __name__ == "__main__":
     unittest.main()
