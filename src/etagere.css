@@ -1,0 +1,80 @@
+/* Les polices et les couleurs sont celles de l'accueil du site (/accueil/accueil.css). */
+@font-face { font-family: "League Spartan"; font-weight: 700; font-display: swap;
+  src: url("/accueil/polices/league-spartan-bold.woff2") format("woff2"); }
+@font-face { font-family: "Linden Hill"; font-weight: 400; font-display: swap;
+  src: url("/accueil/polices/linden-hill.woff2") format("woff2"); }
+@font-face { font-family: "Linden Hill"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("/accueil/polices/linden-hill-italique.woff2") format("woff2"); }
+
+:root {
+  --saule: #e3e8dc;
+  --papier: #fbfcf8;
+  --encre: #18253a;
+  --encre-douce: #46566a;
+  --portee: #8a9a86;
+  --framboise: #a3283a;
+  --titre: "League Spartan", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Linden Hill", "Charis SIL", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--saule); color: var(--encre); font: 400 1.18rem/1.55 var(--texte); }
+a { color: var(--encre); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--framboise); }
+:focus-visible { outline: 3px solid var(--framboise); outline-offset: 3px; }
+.tete, main, .pied { max-width: 62rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+.tete { padding-top: clamp(1.2rem, 4vw, 2.4rem); }
+.nom { font: 700 1.05rem/1 var(--titre); text-decoration: none; }
+h1 { font: 700 clamp(2.4rem, 9vw, 4.6rem)/1 var(--titre); letter-spacing: -.02em; margin: clamp(1.6rem, 5vw, 3rem) 0 0; text-wrap: balance; }
+.retour + h1 { margin-top: .5rem; }
+.chapeau { margin: .7rem 0 0; max-width: 36em; }
+.credits { margin: .5rem 0 0; font-style: italic; color: var(--encre-douce); }
+.retour { margin-top: clamp(1.6rem, 5vw, 3rem); }
+.attente { margin-top: 2rem; font-style: italic; color: var(--encre-douce); }
+.erreur { margin: 1.4rem 0 0; padding-left: .8rem; border-left: 3px solid var(--framboise); }
+
+/* L'étagère : chaque tablette est une portée, et l'album s'y pose. */
+.tablette { margin-top: clamp(2.2rem, 6vw, 3.4rem); }
+.tablette h2 { margin: 0; font: 700 clamp(1.7rem, 6.4vw, 3rem)/1 var(--titre); letter-spacing: -.015em; padding: 0;
+  --l: clamp(9px, 1.6vw, 14px); height: calc(var(--l) * 4 + 1px); display: flex; align-items: center;
+  border-left: 2px solid var(--portee); border-right: 6px double var(--portee);
+  background: repeating-linear-gradient(var(--portee) 0 1px, transparent 1px var(--l)); }
+.tablette h2 a { text-decoration: none; background: var(--saule); padding: .12em .35em 0 .3em; }
+.tablette ul { list-style: none; margin: .9rem 0 0; padding: 0 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .2rem 2rem; font-size: 1.3rem; }
+.tablette li a { display: inline-block; padding: .35rem 0; }
+
+.pieces { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+.pieces li { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--portee); }
+.pieces h2, .emporter h2 { font: 700 1.7rem/1.1 var(--titre); margin: 0; }
+.pieces p { margin: .4rem 0 0; max-width: 36em; }
+.incipit { max-width: 34rem; margin-top: .5rem; min-height: 4rem; }
+.duree { white-space: nowrap; color: var(--encre-douce); }
+
+.lecteur { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem 1rem; align-items: center; margin-top: 1.8rem; }
+.jouer { font: 700 1.1rem/1 var(--titre); color: var(--saule); background: var(--encre); border: 0; border-radius: 3px;
+  min-width: 7.2rem; min-height: 2.9rem; padding: .2rem 1.1rem 0; cursor: pointer; }
+.jouer:hover { background: var(--framboise); }
+.temps, .poids { font: 700 1rem/1 var(--titre); padding-top: .15em; color: var(--encre-douce); white-space: nowrap; }
+.lecteur .erreur { grid-column: 1 / -1; margin: 0; }
+.lecteur input { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; cursor: pointer;
+  background: linear-gradient(var(--encre), var(--encre)) left / var(--avance, 0%) 3px no-repeat,
+    linear-gradient(var(--portee), var(--portee)) center / 100% 1px no-repeat; }
+.lecteur input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.15rem; height: .9rem; border: 0; border-radius: 50%; background: var(--encre); transform: rotate(-20deg); }
+.lecteur input::-moz-range-thumb { width: 1.15rem; height: .9rem; border: 0; border-radius: 50%; background: var(--encre); transform: rotate(-20deg); }
+
+.feuille { margin: 1.4rem 0 0; background: var(--papier); min-height: 12rem; }
+.emporter { margin-top: 2.6rem; }
+.emporter ul { list-style: none; margin: .8rem 0 0; padding: 0; }
+.emporter li { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; border-top: 1px solid var(--portee); }
+.emporter a { font: 700 1.15rem/1 var(--titre); padding: 1rem 0 .85rem; }
+
+.pied { margin-top: 4rem; padding-bottom: 2.5rem; }
+.pied p { margin: 0; padding-top: 1rem; border-top: 6px double var(--portee); font-size: 1rem; color: var(--encre-douce); }
+
+@media (max-width: 34rem) {
+  .lecteur { grid-template-columns: auto 1fr; }
+  .lecteur input { grid-column: 1 / -1; grid-row: 2; }
+  .temps { justify-self: end; }
+  .feuille { margin-left: -1rem; margin-right: -1rem; }
+}

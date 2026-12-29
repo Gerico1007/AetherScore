@@ -1,33 +1,13 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
-
-    // Use index.html for both dev and build (local version)
-    const htmlPath = './index.html';
-
-    return {
-      build: {
-        rollupOptions: {
-          input: htmlPath,
-        },
-      },
-      server: {
-        port: 3000,
-        host: '0.0.0.0',
-        open: htmlPath,
-      },
-      plugins: [react()],
-      define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
-      },
-      resolve: {
-        alias: {
-          '@': path.resolve(__dirname, '.'),
-        }
-      }
-    };
+// La page est servie à https://gmusicassembly.com/partitions/, avec catalogue.json et capsules/ posés à côté d'elle.
+// publicDir est coupé : Vite recopierait tout public/ dans la page, alors que rien ne devient public sans décision.
+export default defineConfig({
+  base: '/partitions/',
+  publicDir: false,
+  server: { port: 3000 },
+  plugins: [react()],
+  resolve: { alias: { '@': path.resolve(__dirname, '.') } },
 });
