@@ -4,7 +4,7 @@
   gmusic.py fabriquer <dossier> <sortie.gmusic>          le dossier de composition devient un .gmusic
   gmusic.py verifier  <fichier.gmusic>...                chaque pièce est comparée au manifeste
   gmusic.py ouvrir    <fichier.gmusic> <dossier vide>    le .gmusic redevient un dossier
-  gmusic.py catalogue <dossier de .gmusic> <catalogue.json> [documents.json]
+  gmusic.py catalogue <dossier de .gmusic> <albums.json> [documents.json]
 
 Le dossier contient composition.json (slug, title, created, credits, key, meter, bpm, duration en secondes, description, incipit,
 et album ou null) et une pièce de chaque sorte : .musicxml, .abc, .mid, .mp3, .pdf. L'image .png est facultative.

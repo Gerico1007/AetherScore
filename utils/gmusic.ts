@@ -26,7 +26,7 @@ const sansAccents = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g
 const enSlug = (t: string) => sansAccents(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const lireCatalogue = async (): Promise<Catalogue> => {
-  const r = await fetch(`${import.meta.env.BASE_URL}catalogue.json`, { cache: 'no-cache' });
+  const r = await fetch(`${import.meta.env.BASE_URL}albums.json`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`Le catalogue ne répond pas (${r.status}).`);
   const c = await r.json();
   if (c.format !== 'gmusic-catalogue/1') throw new Error('Cette page ne connaît pas ce format de catalogue.');

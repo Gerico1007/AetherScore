@@ -10,7 +10,7 @@ View your app in AI Studio: https://ai.studio/apps/drive/1ZZeC1H4nicRMndebwuQBv3
 
 ## 🎼 The shelf: gmusicassembly.com/partitions
 
-The app is now a read-only shelf of scores. It lists the albums in `catalogue.json`, opens a composition from its `.gmusic` file in the browser, shows the score, plays the MP3, and offers each piece for download. It keeps nothing in the browser.
+The app is now a read-only shelf of scores. It lists the albums in `albums.json`, opens a composition from its `.gmusic` file in the browser, shows the score, plays the MP3, and offers each piece for download. It keeps nothing in the browser.
 
 - `App.tsx`, `pages/AlbumsPage.tsx`, `pages/AlbumPage.tsx`, `pages/CompositionPage.tsx`, `components/{Cadre,Gravure,Lecteur}.tsx`, `utils/gmusic.ts`, `src/etagere.css`: the shelf.
 - `pages/DashboardPage.tsx`, `pages/CapsulePage.tsx`, the modals, `PartEditor` and the store: the 2025 editor. The shelf does not load them. They wait for the editing step.
@@ -19,12 +19,12 @@ The app is now a read-only shelf of scores. It lists the albums in `catalogue.js
 ```bash
 python3 tools/gmusic.py fabriquer <composition folder> <slug>.gmusic
 python3 tools/gmusic.py verifier <slug>.gmusic
-python3 tools/gmusic.py catalogue <folder of .gmusic> catalogue.json [documents.json]
+python3 tools/gmusic.py catalogue <folder of .gmusic> albums.json [documents.json]
 python3 tools/test_gmusic.py
 npm run build
 ```
 
-The site serves `dist/` with `catalogue.json` and `capsules/<slug>.gmusic` beside `index.html`. No composition is kept in this repository.
+The site serves `dist/` with `albums.json` and `capsules/<slug>.gmusic` beside `index.html`. No composition is kept in this repository.
 
 ## 📚 Project Documentation
 
