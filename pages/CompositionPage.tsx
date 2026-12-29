@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Cadre, { Attente } from '../components/Cadre';
 import Gravure from '../components/Gravure';
 import Lecteur from '../components/Lecteur';
-import { enAlbums, enPoids, useCatalogue, useGmusic } from '../utils/gmusic';
+import Verrou from '../components/Verrou';
+import { useEtagere } from '../utils/etagere';
+import { enPoids, useGmusic } from '../utils/gmusic';
 
 const USAGES: Record<string, [string, string]> = {
   pdf: ['PDF', 'pour imprimer'],
@@ -16,19 +18,25 @@ const USAGES: Record<string, [string, string]> = {
 
 const CompositionPage: React.FC = () => {
   const { slug } = useParams();
-  const catalogue = useCatalogue();
-  const entree = catalogue.valeur?.compositions.find((e) => e.slug === slug);
-  const { valeur: ouverte, erreur } = useGmusic(entree);
-  const album = entree && enAlbums([entree])[0];
+  const { etagere, erreur: absente, relire } = useEtagere();
+  const rayon = etagere?.rayons.find((r) => r.pieces.some((p) => p.slug === slug) || (r.genre === 'piece' && r.slug === slug));
+  const entree = rayon?.pieces.find((p) => p.slug === slug);
+  const { valeur: ouverte, erreur, refuse } = useGmusic(entree);
+  // Le fichier a été refusé alors que la page le croyait ouvert : l'étagère est relue, et le cadenas s'affiche.
+  useEffect(() => { if (refuse) relire(); }, [refuse, relire]);
+  // Une pièce d'un album fermé n'est pas nommée par le serveur : la page ne peut pas la distinguer d'une pièce absente.
+  const fermes = etagere?.rayons.some((r) => !r.ouvert);
   const mp3 = ouverte?.pieces.find((p) => p.role === 'mp3');
 
   return (
-    <Cadre titre={entree?.title ?? 'Partition'}>
+    <Cadre titre={entree?.title ?? rayon?.titre ?? 'Partition'}>
       <nav className="retour">
-        {album ? <Link to={`/album/${album.slug}`}>{album.title}</Link> : <Link to="/">Toutes les partitions</Link>}
+        {rayon?.genre === 'album' ? <Link to={`/album/${rayon.slug}`}>{rayon.titre}</Link> : <Link to="/">Toutes les partitions</Link>}
       </nav>
-      {!catalogue.valeur && <Attente erreur={catalogue.erreur} />}
-      {catalogue.valeur && !entree && <><h1>Pièce introuvable</h1><p>Cette pièce n'est pas sur l'étagère. <Link to="/">Voir toutes les partitions</Link>.</p></>}
+      {!etagere && <Attente erreur={absente} />}
+      {rayon && !entree && <><h1>{rayon.titre}</h1><Verrou genre="piece" /></>}
+      {etagere && !rayon && fermes && <><h1>Pièce fermée</h1><Verrou genre="piece" /></>}
+      {etagere && !rayon && !fermes && <><h1>Pièce introuvable</h1><p>Cette pièce n'est pas sur l'étagère. <Link to="/">Voir toutes les partitions</Link>.</p></>}
       {entree && (
         <>
           <h1>{entree.title}</h1>

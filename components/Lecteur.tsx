@@ -29,7 +29,7 @@ const Lecteur: React.FC<{ src: string; titre: string; duree: number }> = ({ src,
         style={{ '--avance': `${(temps / total) * 100}%` } as React.CSSProperties}
         onChange={(e) => { if (audio.current) audio.current.currentTime = Number(e.target.value); setTemps(Number(e.target.value)); }} />
       <span className="temps">{enTemps(temps)} / {enTemps(total)}</span>
-      {erreur && <p className="erreur" role="alert">Ce navigateur n'a pas pu jouer le MP3. Télécharge-le plus bas pour l'écouter.</p>}
+      {erreur && <p className="erreur" role="alert">Ce navigateur n'a pas pu jouer le MP3. Téléchargez-le plus bas pour l'écouter.</p>}
     </div>
   );
 };
