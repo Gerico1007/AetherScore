@@ -1,21 +1,15 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { seDeconnecter, useEtagere, versConnexion } from '../utils/etagere';
+import { versConnexion } from '../utils/etagere';
 
-const Compte: React.FC = () => {
-  const { etagere } = useEtagere();
-  const { pathname } = useLocation();
-  if (!etagere || etagere.personne === undefined) return null;
-  return etagere.personne
-    ? <p className="compte"><span>{etagere.personne.nom}</span> <button type="button" className="lien" onClick={seDeconnecter}>Se déconnecter</button></p>
-    : <p className="compte"><a href={versConnexion(pathname)}>Se connecter</a></p>;
-};
-
+// L'en-tête est dans index.html : il reste en place d'une page à l'autre, avec le compte et le choix du thème.
+// La seule connexion de la page est son icône : elle ramène ici, à la partition ouverte.
 const Cadre: React.FC<{ titre: string; children: React.ReactNode }> = ({ titre, children }) => {
+  const { pathname } = useLocation();
   useEffect(() => { document.title = titre === 'Partitions' ? titre : `${titre}, partition`; }, [titre]);
+  useEffect(() => { document.getElementById('coin-lien')?.setAttribute('href', versConnexion(pathname)); }, [pathname]);
   return (
     <>
-      <header className="tete"><a className="nom" href="/">G.Music Assembly</a><Compte /></header>
       <main>{children}</main>
       <footer className="pied">
         <p>Les sons sont des rendus de synthèse, faits à partir des notes écrites.</p>

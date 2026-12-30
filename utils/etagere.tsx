@@ -43,6 +43,18 @@ const lire = async (): Promise<Etagere> => {
   return e.sansComptes ? depuisFichiers() : e;
 };
 
+const ESSAI = 'etagere:connexion';
+/** La personne est connectée au site, par l'icône, mais pas encore à l'étagère : l'étagère ouvre sa session sans rien
+ *  lui demander. Une seule tentative par minute, pour qu'un refus ne fasse pas tourner la page en rond. */
+const suivreLeCompte = async (e: Etagere) => {
+  if (e.personne !== null || Date.now() - Number(sessionStorage.getItem(ESSAI)) < 60_000) return false;
+  const moi = await fetch('/compte/moi.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) }).then((r) => r.json());
+  if (moi?.connecte !== true) return false;
+  sessionStorage.setItem(ESSAI, String(Date.now()));
+  window.location.replace(`${BASE}connexion?suite=${encodeURIComponent(window.location.hash.slice(1) || '/')}`);
+  return true;
+};
+
 const Contexte = createContext<Partage>({ relire: () => {} });
 export const useEtagere = () => useContext(Contexte);
 
@@ -52,7 +64,11 @@ export const AvecEtagere: React.FC<{ children: React.ReactNode }> = ({ children 
     lire().then((etagere) => setEtat({ etagere }), (e: Error) => setEtat((avant) => (avant.etagere ? avant : { erreur: e.message })));
   }, []);
   useEffect(() => {
-    relire();
+    lire().then(
+      // Sans réponse du compte, l'étagère se montre comme à une personne qui n'est pas connectée.
+      async (etagere) => { if (!(await suivreLeCompte(etagere).catch(() => false))) setEtat({ etagere }); },
+      (e: Error) => setEtat({ erreur: e.message }),
+    );
     // Un accès donné ou retiré se voit en revenant sur la page, sans la recharger.
     const revenir = () => document.visibilityState === 'visible' && relire();
     document.addEventListener('visibilitychange', revenir);
@@ -61,7 +77,8 @@ export const AvecEtagere: React.FC<{ children: React.ReactNode }> = ({ children 
   return <Contexte.Provider value={{ ...etat, relire }}>{children}</Contexte.Provider>;
 };
 
-export const versConnexion = (suite: string) => `${BASE}connexion?suite=${encodeURIComponent(suite)}`;
+/** Par le compte du site, pour que son icône connaisse aussi la personne. L'étagère suit au retour. */
+export const versConnexion = (suite: string) => `/compte/connexion?suite=${encodeURIComponent(BASE + (suite === '/' ? '' : `#${suite}`))}`;
 
 export const seDeconnecter = async () => {
   const r = await fetch(`${BASE}deconnexion`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });

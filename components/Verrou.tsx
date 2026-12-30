@@ -30,7 +30,7 @@ const Verrou: React.FC<{ genre: 'album' | 'piece' }> = ({ genre }) => {
         : !etagere?.personne
           ? <><p>Entrez avec votre courriel jgwill.com.</p><a className="jouer" href={versConnexion(pathname)}>Se connecter</a></>
           : <><p>C'est Gérico qui ouvre les albums. Vous êtes connecté avec le compte {etagere.personne.nom}.</p>
-              <button type="button" className="lien" onClick={seDeconnecter}>Changer de compte</button></>}
+              <button type="button" className="lien" onClick={seDeconnecter}>Se déconnecter</button></>}
     </section>
   );
 };
