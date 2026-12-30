@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 
+// L'en-tête est dans index.html : il reste en place d'une page à l'autre, avec le compte et le choix du thème.
 const Cadre: React.FC<{ titre: string; children: React.ReactNode }> = ({ titre, children }) => {
   useEffect(() => { document.title = titre === 'Partitions' ? titre : `${titre}, partition`; }, [titre]);
   return (
     <>
-      <header className="tete"><a className="nom" href="/">G.Music Assembly</a></header>
       <main>{children}</main>
       <footer className="pied">
         <p>Les sons sont des rendus de synthèse, faits à partir des notes écrites. Les autres mélodies de JamAI sont sur la <a href="/jamai/melody/">page des mélodies</a>.</p>

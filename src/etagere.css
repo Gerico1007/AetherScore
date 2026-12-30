@@ -1,24 +1,9 @@
-/* Les polices et les couleurs sont celles de l'accueil du site (/accueil/accueil.css). */
-@font-face { font-family: "League Spartan"; font-weight: 700; font-display: swap;
-  src: url("/accueil/polices/league-spartan-bold.woff2") format("woff2"); }
-@font-face { font-family: "Linden Hill"; font-weight: 400; font-display: swap;
-  src: url("/accueil/polices/linden-hill.woff2") format("woff2"); }
-@font-face { font-family: "Linden Hill"; font-style: italic; font-weight: 400; font-display: swap;
-  src: url("/accueil/polices/linden-hill-italique.woff2") format("woff2"); }
-
-:root {
-  --saule: #e3e8dc;
-  --papier: #fbfcf8;
-  --encre: #18253a;
-  --encre-douce: #46566a;
-  --portee: #8a9a86;
-  --framboise: #a3283a;
-  --titre: "League Spartan", "Trebuchet MS", system-ui, sans-serif;
-  --texte: "Linden Hill", "Charis SIL", Georgia, serif;
-}
+/* Les polices, les couleurs claires et sombres, l'icône de compte et son menu viennent de /accueil/accueil.css, chargé avant. */
+:root { --feuille: #fbfcf8; } /* le papier à musique, plus clair que celui du site */
+:root[data-theme="sombre"] { --feuille: var(--papier); }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
 body { margin: 0; background: var(--saule); color: var(--encre); font: 400 1.18rem/1.55 var(--texte); }
 a { color: var(--encre); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { color: var(--framboise); }
@@ -63,7 +48,7 @@ h1 { font: 700 clamp(2.4rem, 9vw, 4.6rem)/1 var(--titre); letter-spacing: -.02em
 .lecteur input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.15rem; height: .9rem; border: 0; border-radius: 50%; background: var(--encre); transform: rotate(-20deg); }
 .lecteur input::-moz-range-thumb { width: 1.15rem; height: .9rem; border: 0; border-radius: 50%; background: var(--encre); transform: rotate(-20deg); }
 
-.feuille { margin: 1.4rem 0 0; background: var(--papier); min-height: 12rem; }
+.feuille { margin: 1.4rem 0 0; background: var(--feuille); min-height: 12rem; }
 .emporter { margin-top: 2.6rem; }
 .emporter ul { list-style: none; margin: .8rem 0 0; padding: 0; }
 .emporter li { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; border-top: 1px solid var(--portee); }

@@ -3,13 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'" />
     <meta name="description" content="Les partitions de Gérico et de JamAI : à lire, à écouter, à imprimer." />
-    <meta name="theme-color" content="#e3e8dc" />
     <title>Partitions</title>
+    <!-- L'habillage de l'accueil du site : couleurs claires et sombres, icône de compte, menu et choix du thème.
+         Ces fichiers sont servis par gmusic-gateway (static/accueil/), Vite n'y touche pas. L'en-tête ci-dessous est
+         le même que dans static/accueil/index.html et static/films/index.html. -->
+    <script src="/accueil/theme.js?v=20261229a" vite-ignore></script>
+    <link rel="stylesheet" href="/accueil/accueil.css?v=20261230a" vite-ignore />
+    <script src="/accueil/compte.js?v=20261230a" defer vite-ignore></script>
   </head>
   <body>
     <noscript>Cette page a besoin de JavaScript pour ouvrir les partitions.</noscript>
+    <header class="tete">
+      <a class="nom" href="/">G.Music Assembly</a>
+      <div class="coin" id="coin">
+        <a class="rond" id="coin-lien" href="/compte/connexion?suite=/" aria-label="Se connecter" title="Se connecter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="4.1"/><path d="M4.2 20.6c.6-4.3 3.7-6.6 7.8-6.6s7.2 2.3 7.8 6.6"/></svg></a>
+        <button type="button" class="rond" id="coin-bouton" aria-expanded="false" aria-controls="coin-menu" hidden></button>
+        <div class="menu" id="coin-menu" hidden>
+          <p class="menu-nom" id="menu-nom"></p>
+          <p class="menu-courriel" id="menu-courriel"></p>
+          <ul class="menu-liens">
+            <li><a id="menu-films" href="/films/">Mes films <span id="menu-nombre"></span></a></li>
+            <li class="menu-admin" hidden><a href="https://admin.gmusicassembly.com/">Qui a accès à quoi</a></li>
+            <li class="menu-admin" hidden><a href="https://admin.gmusicassembly.com/films">Attribuer un film</a></li>
+          </ul>
+          <div class="affichage" id="affichage">
+            <fieldset class="choix">
+              <legend>Thème</legend>
+              <div>
+                <label><input type="radio" name="theme" value="auto" checked><span>Automatique</span></label>
+                <label><input type="radio" name="theme" value="clair"><span>Clair</span></label>
+                <label><input type="radio" name="theme" value="sombre"><span>Sombre</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="choix">
+              <legend>Taille du texte</legend>
+              <div>
+                <label><input type="radio" name="texte" value="normal" checked><span>Normale</span></label>
+                <label><input type="radio" name="texte" value="grand"><span>Grande</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="menu-gestes">
+            <button type="button" id="photo-changer">Ajouter une photo</button>
+            <button type="button" id="photo-retirer" hidden>Retirer la photo</button>
+            <input type="file" id="photo-fichier" accept="image/*" hidden>
+          </p>
+          <p class="menu-mot" id="menu-mot" role="status"></p>
+          <p class="menu-gestes menu-sortie"><button type="button" id="menu-sortir">Se déconnecter</button></p>
+        </div>
+      </div>
+    </header>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
