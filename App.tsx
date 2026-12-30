@@ -6,7 +6,8 @@ import CompositionPage from './pages/CompositionPage';
 
 const HautDePage: React.FC = () => {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // Avec des accolades : Chrome 158 renvoie une promesse, que React prendrait pour la fonction de nettoyage.
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return null;
 };
 
